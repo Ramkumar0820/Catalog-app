@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# Catalog-app
-=======
 # Dynamic Multi-Category Catalog
 
 A responsive product catalog application built with Next.js 16 and Tailwind CSS.
@@ -54,4 +51,3 @@ Open [http://localhost:3000](http://localhost:3000)
 **Category Segregation** — Each category gets its own labeled section with a unique accent color, icon, and item count. A category metadata map (`categoryMeta`) decouples display concerns from data concerns — new categories only need an entry in that map.
 
 **Performance** — All pages are statically generated. `next/image` handles WebP conversion and lazy-loading. Remote images from multiple CDNs are allowed via `next.config.js` wildcard pattern.
->>>>>>> Initial commit - catalog app
