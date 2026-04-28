@@ -27,12 +27,19 @@ Open [http://localhost:3000](http://localhost:3000)
 ### Time to Complete
 
 ~3 hours 45 minutes, broken down as:
-- 30 min — Intial setup
+- 30 min — Initial setup
 - 15 min — Design direction, color system, typography decisions  
 - 30 min — Data layer (`lib/data.ts`: types, helpers, slug generation)  
 - 60 min — Home page (category sections, item grid, animations)  
 - 60 min — Item detail page (dynamic `itemprops` rendering, related items, breadcrumb nav)  
 - 30 min — CSS polish (hover effects, image zoom, scroll-bar, stagger animations)
+
+### Key Highlights
+
+- Dynamic rendering based on JSON (no hardcoded fields)
+- Scalable structure supporting new categories without code changes
+- Static site generation for performance
+- Clean and responsive UI across devices
 
 ### Approach & Architecture
 
@@ -44,10 +51,14 @@ Open [http://localhost:3000](http://localhost:3000)
 
 **Slug Generation** — Item names are lowercased, spaces replaced with hyphens, and URL-encoded. This is deterministic and collision-free across the dataset.
 
-**Dynamic `itemprops` Rendering** — The detail page simply iterates `item.itemprops.map(prop => ...)`, rendering each label/value pair. No category-specific branching is needed — the data structure itself drives the UI. Adding new categories or new properties to existing ones requires zero code changes.
+**Dynamic `itemprops` Rendering** — The detail page dynamically iterates over `itemprops`, rendering each attribute without any category-specific logic, rendering each label/value pair. No category-specific branching is needed — the data structure itself drives the UI. Adding new categories or new properties to existing ones requires zero code changes.
 
 **Responsiveness** — The home grid uses Tailwind's responsive prefixes (`grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5`). The detail page switches from single-column on mobile to a two-column split on `lg`. The `clamp()` CSS function handles fluid typography for the item title.
 
 **Category Segregation** — Each category gets its own labeled section with a unique accent color, icon, and item count. A category metadata map (`categoryMeta`) decouples display concerns from data concerns — new categories only need an entry in that map.
 
 **Performance** — All pages are statically generated. `next/image` handles WebP conversion and lazy-loading. Remote images from multiple CDNs are allowed via `next.config.js` wildcard pattern.
+
+### Extensibility
+
+The application is designed to be data-driven. Adding a new category or property requires only updating the JSON data, with no changes to the UI logic.
